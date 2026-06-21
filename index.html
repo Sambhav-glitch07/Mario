@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Platformer Engine - Pro Max Architecture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stage">
+    <div id="hud">
+        <div>MARIO<br><span id="val-score">000000</span></div>
+        <div>COINS<br>🪙 x<span id="val-coins">00</span></div>
+        <div>POWERUP<br><span id="val-power">NORMAL</span></div>
+        <div>LIVES<br>❤️ x<span id="val-lives">03</span></div>
+    </div>
+
+    <div id="scr-start" class="screen">
+        <h1>SUPER PLATFORMER PRO</h1>
+        <p>Controls: [A / D] or Left/Right Arrow to Walk.<br>[Spacebar / W / Up Arrow] to Variable Jump. Hold for higher arcs!</p>
+        <button onclick="Engine.startGameplay()">START WORLD 1-1</button>
+    </div>
+
+    <div id="scr-gameover" class="screen hidden">
+        <h1 style="color: #f44336; text-shadow: 3px 3px 0 #7f0000;">GAME OVER</h1>
+        <p>Your lives returned back to the void code matrix loop.</p>
+        <button onclick="Engine.restartCurrentRun()">TRY AGAIN</button>
+    </div>
+
+    <div id="scr-win" class="screen hidden">
+        <h1 style="color: #4caf50; text-shadow: 3px 3px 0 #1b5e20;">LEVEL CLEAR</h1>
+        <p>Congratulations! You successfully negotiated the obstacle parameters cleanly.</p>
+        <button onclick="Engine.restartCurrentRun()">REPLAY WORLD</button>
+    </div>
+
+    <canvas id="gameCanvas" width="800" height="480"></canvas>
+</div>
+
+<div id="debug">
+    <div>FPS Monitor: <span id="db-fps">60</span> | Pipeline Latency: 0.16ms</div>
+    <div>Physics Solves: AABB Sweep Matrices Partitioned</div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
